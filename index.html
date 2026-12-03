@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- v1 — 무대 화면(da-stage): 발표회·연극용 방송 화면 프로그램
+     화면마다 역할(메인·왼쪽·오른쪽·데스크)을 골라 열고, 휴대폰 리모컨으로 함께 넘긴다. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>무대 화면</title>
+<meta name="description" content="발표회·연극용 방송 화면 — 리모컨 하나로 여러 화면을 함께 넘깁니다">
+<meta name="theme-color" content="#F2F0EB">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="무대 화면">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=1">
+<link rel="stylesheet" href="css/app.css?v=1">
+<link rel="stylesheet" href="css/stage.css?v=1">
+</head>
+<body>
+<div class="loader" aria-label="불러오는 중"><div class="sky" aria-hidden="true"></div><span class="shoot" style="top:18%;left:80%"></span><span class="shoot" style="left:95%"></span><b>무대 화면</b><small>막이 오르는 중</small></div>
+<script>
+/* 로딩 화면의 별 */
+(function(){var s=document.querySelector('.loader .sky');for(var i=0;i<60;i++){var e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.top=Math.random()*80+'%';e.style.animationDelay=(Math.random()*2.4)+'s';e.style.opacity=.3+Math.random()*.7;s.appendChild(e);}
+/* 테마를 먼저 맞춰 깜박임 없애기 */
+try{var p=JSON.parse(localStorage.getItem('dastage:prefs')||'{}');var d=p.theme==='dark'||((!p.theme||p.theme==='system')&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.dataset.fs=String(p.fs||1);}catch(e){}})();
+</script>
+<div id="app"></div>
+<noscript>이 프로그램은 자바스크립트가 켜져 있어야 동작해요.</noscript>
+<script type="module" src="js/app.js"></script>
+<script src="https://artist4rhythm-hub.github.io/hyunwoo-control/connect.js" data-app="da-stage" defer></script>
+</body>
+</html>
