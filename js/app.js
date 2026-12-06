@@ -1,4 +1,5 @@
-/* v2 — 무대 화면 앱 시작점: 주소(#/…)에 따라 화면 고르기, 내 보기 설정, ⚙ 설정 서랍
+/* v3 — 오래된 브라우저 «간이 연결» 상태를 설정에 표시
+   v2 — 무대 화면 앱 시작점: 주소(#/…)에 따라 화면 고르기, 내 보기 설정, ⚙ 설정 서랍
    화면: #/ 홈 · #/show/쇼 · #/play/쇼/역할 · #/remote/쇼 · #/edit/쇼 · #/admin 관제탑
    v2: 오래된 기기(옛날 아이맥 등)에서 안 열리던 문제 고침
        — 보완 기능(compat.js)을 가장 먼저 불러오고, 첫 화면이 실패해도 로딩 화면에 갇히지 않게 함
@@ -61,7 +62,7 @@ export function openSettings() {
     more: '로그인하면 이 설정이 계정에 저장돼서 다른 기기에서도 그대로 열립니다.' })}
   ${drawer({ id: 'set-wid', icon: 'widgets', title: '홈 위젯', state: `${wl.filter(([k]) => prefs.widgets[k]).length}개 켜짐`, open: drwOpen('set-wid'),
     body: wl.map(([k, l]) => `<label style="display:flex;align-items:center;gap:10px;min-height:38px"><input type="checkbox" data-wid="${k}" ${prefs.widgets[k] ? 'checked' : ''} style="width:20px;height:20px;accent-color:var(--green)"> ${l}</label>`).join('') })}
-  ${drawer({ id: 'set-acc', icon: 'account_circle', title: '계정', state: u ? esc(u.email) : store.state.online ? '로그인 안 함' : '오프라인 — 이 기기에만 저장', badge: u ? '로그인됨' : '', open: drwOpen('set-acc', !u),
+  ${drawer({ id: 'set-acc', icon: 'account_circle', title: '계정', state: u ? esc(u.email) : store.state.online ? '로그인 안 함' : store.state.rest && store.state.ready ? '간이 연결 — 보기 전용' : '오프라인 — 이 기기에만 저장', badge: u ? '로그인됨' : '', open: drwOpen('set-acc', !u),
     body: !store.state.online ? `<p class="muted" style="margin:0">지금은 Firebase에 연결되지 않아 이 기기 안에서만 동작해요. 인터넷이 되면 다시 열어 주세요.</p>`
       : u ? `<p style="margin:0 0 10px">${esc(u.name)} <span class="faint">(${esc(u.email)})</span></p><button class="btn" data-logout>${ic('logout')}로그아웃</button>`
       : `<form data-login><label class="fld"><span>이메일</span><input class="inp" type="email" name="e" autocomplete="username" required></label><label class="fld"><span>비밀번호</span><input class="inp" type="password" name="p" autocomplete="current-password" required></label><button class="btn pri" style="width:100%">${ic('login')}로그인</button></form>`,

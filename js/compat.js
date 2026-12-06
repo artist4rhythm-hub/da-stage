@@ -1,4 +1,5 @@
-/* v2 — 오래된 브라우저 보완(옛날 아이맥 Safari 11~14, 오래된 크롬 등)
+/* v3 — 더 오래된 브라우저용 보완 추가(remove·append·closest·matches·NodeList.forEach)
+   v2 — 오래된 브라우저 보완(옛날 아이맥 Safari 11~14, 오래된 크롬 등)
    왜: 새 브라우저에만 있는 기능을 쓰면 오래된 기기에서 화면이 아예 안 열려서,
        없는 기능을 비슷하게 채워 넣는다. 새 브라우저에서는 아무 일도 하지 않음. */
 
@@ -48,3 +49,26 @@ try {
   d.appendChild(document.createElement('div')); d.appendChild(document.createElement('div'));
   document.documentElement.appendChild(d); if (d.scrollHeight !== 1) document.documentElement.classList.add('no-gap'); d.remove();
 } catch (e) {}
+
+/* ---- v3: 더 오래된 브라우저 ---- */
+(function () {
+  var E = Element.prototype;
+  if (!E.matches) E.matches = E.webkitMatchesSelector || E.msMatchesSelector;
+  if (!E.closest) E.closest = function (sel) { var el = this; while (el && el.nodeType === 1) { if (el.matches(sel)) return el; el = el.parentNode; } return null; };
+  if (!E.remove) E.remove = function () { if (this.parentNode) this.parentNode.removeChild(this); };
+  if (!E.append) E.append = function () { for (var i = 0; i < arguments.length; i++) { var n = arguments[i]; this.appendChild(typeof n === 'string' ? document.createTextNode(n) : n); } };
+  if (window.NodeList && !NodeList.prototype.forEach) NodeList.prototype.forEach = Array.prototype.forEach;
+})();
+
+/* 아이콘 글꼴을 못 받는 브라우저: 'settings' 같은 글자가 그대로 보이지 않게 작은 동그라미로 대신함 */
+(function () {
+  function check() {
+    try {
+      var s = document.createElement('span'); s.className = 'ms'; s.textContent = 'settings';
+      s.style.cssText = 'position:absolute;left:-999px;top:0;font-size:24px;visibility:hidden';
+      document.body.appendChild(s); var bad = s.offsetWidth > 40; document.body.removeChild(s);
+      var c = document.documentElement.classList; if (bad) c.add('no-ms'); else c.remove('no-ms');
+    } catch (e) {}
+  }
+  [300, 1500, 3500, 8000].forEach(function (t) { setTimeout(check, t); });
+})();
