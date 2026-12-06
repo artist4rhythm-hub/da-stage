@@ -1,4 +1,5 @@
-/* v1 — 리모컨(휴대폰): 이전·다음, 장면 바로가기, 연결된 화면 수, 장면 메모
+/* v3 — 예시 쇼도 로그인하면 다른 기기 화면과 함께 넘어감(안내 글 바꿈)
+   v1 — 리모컨(휴대폰): 이전·다음, 장면 바로가기, 연결된 화면 수, 장면 메모
    왜: 진행자가 대사에 맞춰 한 번 누르면 모든 화면이 함께 넘어가게 */
 
 import * as store from '../store.js';
@@ -39,11 +40,11 @@ export function remote(app, id) {
     const k = store.kindOf(id);
     const roles = {}; screens.forEach(s => roles[s.role] = (roles[s.role] || 0) + 1);
     const names = Object.entries(roles).map(([r, n]) => `${ROLES[r]?.name || r}${n > 1 ? '×' + n : ''}`);
-    if (k !== 'local' && k !== 'example' && store.state.online && !store.canDrive(id)) {
-      el.innerHTML = `<div class="rmt-warn">${ic('lock')}<span>${store.state.user ? '이 계정은 리모컨 권한이 없어요.' : '로그인해야 모든 화면이 함께 넘어가요.'}</span>${store.state.user ? '' : `<button class="btn sm gold" data-login>로그인</button>`}</div>`;
+    if (k !== 'local' && store.state.online && !store.canDriveCloud(id)) {
+      el.innerHTML = `<div class="rmt-warn">${ic('lock')}<span>${store.state.user ? '이 계정은 리모컨 권한이 없어요.' : '로그인해야 다른 기기 화면까지 함께 넘어가요.'}</span>${store.state.user ? '' : `<button class="btn sm gold" data-login>로그인</button>`}</div>`;
       return;
     }
-    el.innerHTML = `<span class="chip ${screens.length ? 'live' : 'line'}"><span class="dot"></span>화면 ${screens.length}개 연결</span><span class="faint">${names.length ? esc(names.join(' · ')) : k === 'local' || k === 'example' ? '같은 기기 안의 창만 연결돼요' : '화면을 먼저 열어 주세요'}</span>`;
+    el.innerHTML = `<span class="chip ${screens.length ? 'live' : 'line'}"><span class="dot"></span>화면 ${screens.length}개 연결</span><span class="faint">${names.length ? esc(names.join(' · ')) : k === 'local' || !store.state.online ? '같은 기기 안의 창만 연결돼요' : '화면을 먼저 열어 주세요'}</span>`;
   };
   const go = i => {
     if (!show) return; i = Math.max(0, Math.min(show.scenes.length - 1, i)); if (i === seg) return;

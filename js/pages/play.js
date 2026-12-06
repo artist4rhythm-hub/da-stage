@@ -1,4 +1,5 @@
-/* v1 — 방송 화면(전체 화면): 메인 · 왼쪽 · 오른쪽 · 데스크
+/* v3 — 오래된 Safari 전체 화면 지원(webkit), 연결 상태 글 정리(간이 연결·예시 쇼도 함께 넘기기)
+   v1 — 방송 화면(전체 화면): 메인 · 왼쪽 · 오른쪽 · 데스크
    왜: 리모컨이 장면을 바꾸면 이 화면도 같이 넘어가게. 쇼를 고치면 바로 반영됨. */
 
 import * as store from '../store.js';
@@ -16,9 +17,8 @@ export function play(app, id, role) {
 
   const hs = () => {
     const el = app.querySelector('[data-hs]'); if (!el || !show) return;
-    const drive = store.canDrive(id);
     const kind = store.kindOf(id);
-    const mode = kind === 'local' || kind === 'example' ? '이 기기 창끼리 연결' : drive ? '모든 화면 함께' : store.state.online ? '보기 전용 · 넘기면 이 화면만' : '혼자 모드';
+    const mode = kind === 'local' ? '이 기기 창끼리 연결' : store.canDriveCloud(id) ? '모든 화면 함께' : store.state.rest ? '간이 연결 · 리모컨을 따라가요' : store.state.online ? '리모컨을 따라가요 · 여기서 넘기면 이 화면만' : '혼자 모드';
     el.innerHTML = `<b>${esc(ROLES[role].name)}</b> · ${seg}. ${esc(show.scenes[seg]?.ko || '')} · ${mode}`;
   };
   const paint = changed => {
@@ -45,7 +45,14 @@ export function play(app, id, role) {
   addEventListener('keydown', key);
   addEventListener('pointermove', showHint);
   stg.addEventListener('click', e => { showHint(); go(seg + (e.clientX > innerWidth / 2 ? 1 : -1)); });
-  app.querySelector('[data-fs]').onclick = () => { const el = document.documentElement; (el.requestFullscreen ? el.requestFullscreen() : Promise.reject()).catch(() => {}); };
+  app.querySelector('[data-fs]').onclick = () => {
+    const el = document.documentElement;
+    try {
+      if (el.requestFullscreen) { const p = el.requestFullscreen(); if (p && p.catch) p.catch(() => {}); }
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      else if (el.webkitRequestFullScreen) el.webkitRequestFullScreen();
+    } catch (e) {}
+  };
   showHint();
 
   /* 화면 꺼짐 막기 (지원하는 기기만) */
