@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<!-- v1 — 무대 화면(da-stage): 발표회·연극용 방송 화면 프로그램
-     화면마다 역할(메인·왼쪽·오른쪽·데스크)을 골라 열고, 휴대폰 리모컨으로 함께 넘긴다. -->
+<!-- v2 — 무대 화면(da-stage): 발표회·연극용 방송 화면 프로그램
+     화면마다 역할(메인·왼쪽·오른쪽·데스크)을 골라 열고, 휴대폰 리모컨으로 함께 넘긴다.
+     v2: 오래된 기기(옛날 아이맥 Safari 등)에서 안 열리던 문제 고침
+         — 앱 코드를 오래된 브라우저도 읽을 수 있게 한 파일(js/app.bundle.js)로 묶어 불러옴
+         — 시작에 실패하면 로딩 화면에 이유와 "다시 열기" 단추를 보여 줌 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -18,9 +21,9 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
 <link href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=1">
-<link rel="stylesheet" href="css/app.css?v=1">
-<link rel="stylesheet" href="css/stage.css?v=1">
+<link rel="stylesheet" href="css/base.css?v=2">
+<link rel="stylesheet" href="css/app.css?v=2">
+<link rel="stylesheet" href="css/stage.css?v=2">
 </head>
 <body>
 <div class="loader" aria-label="불러오는 중"><div class="sky" aria-hidden="true"></div><span class="shoot" style="top:18%;left:80%"></span><span class="shoot" style="left:95%"></span><b>무대 화면</b><small>막이 오르는 중</small></div>
@@ -32,7 +35,22 @@ try{var p=JSON.parse(localStorage.getItem('dastage:prefs')||'{}');var d=p.theme=
 </script>
 <div id="app"></div>
 <noscript>이 프로그램은 자바스크립트가 켜져 있어야 동작해요.</noscript>
-<script type="module" src="js/app.js"></script>
+<script>
+/* 시작 실패 알림: 오래된 브라우저에서 문제가 나면 로딩 화면에 갇히지 않고 이유를 보여 줌 */
+(function(){
+  function fail(msg){
+    var l=document.querySelector('.loader'); if(!l||l.getAttribute('data-fail'))return; l.setAttribute('data-fail','1');
+    var ua=navigator.userAgent, m=ua.match(/Version\/([\d.]+).*Safari/)||ua.match(/Chrome\/([\d.]+)/);
+    var box=document.createElement('div'); box.className='loader-fail';
+    box.innerHTML='<p>이 브라우저에서 화면을 여는 데 문제가 생겼어요.</p><small>'+(m?('브라우저 버전 '+m[1]+' · '):'')+String(msg||'시간 초과').slice(0,120).replace(/[<>&]/g,'')+'</small><button type="button" onclick="location.reload()">다시 열기</button><small>계속 안 되면 크롬 최신판으로 열어 주세요.</small>';
+    l.appendChild(box);
+  }
+  window.__stageFail=fail;
+  window.addEventListener('error',function(e){ if(!window.__stageStarted) fail(e.message); });
+  setTimeout(function(){ if(!window.__stageStarted) fail('시간 초과'); },15000);
+})();
+</script>
+<script src="js/app.bundle.js?v=2" defer></script>
 <script src="https://artist4rhythm-hub.github.io/hyunwoo-control/connect.js" data-app="da-stage" defer></script>
 </body>
 </html>
