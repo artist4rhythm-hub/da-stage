@@ -1,9 +1,10 @@
-/* v2 — 묶은 앱 파일(js/app.bundle.js) 보관으로 바꿈, 보관함 이름 v2로 올려 예전 파일을 지움
+/* v3 — 보관함 이름 v3
+   v2 — 묶은 앱 파일(js/app.bundle.js) 보관으로 바꿈, 보관함 이름 v2로 올려 예전 파일을 지움
    v1 — 무대 화면 오프라인 보관
    왜: 홈 화면에 설치해서 쓰고, 인터넷이 잠깐 끊겨도 화면이 열리게.
    바뀐 파일은 버전 이름(CACHE)을 올리면 새로 받는다. */
-const CACHE = 'da-stage-v2';
-const SHELL = ['./', 'index.html', 'css/base.css?v=2', 'css/app.css?v=2', 'css/stage.css?v=2', 'js/app.bundle.js?v=2', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png'];
+const CACHE = 'da-stage-v3';
+const SHELL = ['./', 'index.html', 'css/base.css?v=3', 'css/app.css?v=3', 'css/stage.css?v=3', 'js/app.bundle.js?v=3', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
