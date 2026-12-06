@@ -15,7 +15,7 @@ const CFG = {
   appId: '1:455744290312:web:3ce7e7d3e58f6f1d185bbd'
 };
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.0/';
-export const APP_VERSION = 'v1';
+export const APP_VERSION = 'v2';
 
 let fb = null, db = null, auth = null;
 export const state = { user: null, config: null, ready: false, online: false };

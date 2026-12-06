@@ -1,6 +1,10 @@
-/* v1 — 무대 화면 앱 시작점: 주소(#/…)에 따라 화면 고르기, 내 보기 설정, ⚙ 설정 서랍
-   화면: #/ 홈 · #/show/쇼 · #/play/쇼/역할 · #/remote/쇼 · #/edit/쇼 · #/admin 관제탑 */
+/* v2 — 무대 화면 앱 시작점: 주소(#/…)에 따라 화면 고르기, 내 보기 설정, ⚙ 설정 서랍
+   화면: #/ 홈 · #/show/쇼 · #/play/쇼/역할 · #/remote/쇼 · #/edit/쇼 · #/admin 관제탑
+   v2: 오래된 기기(옛날 아이맥 등)에서 안 열리던 문제 고침
+       — 보완 기능(compat.js)을 가장 먼저 불러오고, 첫 화면이 실패해도 로딩 화면에 갇히지 않게 함
+       — 로딩 화면은 Firebase 연결을 기다리지 않고 첫 화면이 나오면 바로 걷힘 */
 
+import './compat.js';
 import * as store from './store.js';
 import { $, esc, ic, drawer, toast, enhanceSelects } from './ui.js';
 import { home } from './pages/home.js';
@@ -105,15 +109,28 @@ export function route() {
   app.replaceChildren(view);
   cleanup = go(view, a, b) || null;
 }
-addEventListener('hashchange', route);
+addEventListener('hashchange', () => safeRoute());
 
 /* 오류 알림판으로 보내기 */
 addEventListener('error', e => store.reportError(e.message, `${(e.filename || '').split('/').pop()}:${e.lineno}`));
 addEventListener('unhandledrejection', e => store.reportError(e.reason?.message || e.reason, 'promise'));
 
 /* 시작 */
+function hideLoader() {
+  const l = document.querySelector('.loader'); if (!l) return;
+  l.classList.add('off'); setTimeout(() => { if (l.parentNode) l.parentNode.removeChild(l); }, 800);
+}
+function safeRoute() {
+  try { route(); return true; }
+  catch (e) {
+    store.reportError(e && e.message, 'route');
+    if (window.__stageFail) window.__stageFail(e && e.message);
+    return false;
+  }
+}
 (async () => {
-  route();
+  window.__stageStarted = true;
+  if (safeRoute()) hideLoader();
   await store.initFirebase();
   let lastUid, lastCfg;
   store.onAuth(async u => {
@@ -126,9 +143,8 @@ addEventListener('unhandledrejection', e => store.reportError(e.reason?.message 
     /* 고치는 중인 화면·방송 화면은 다시 그리지 않음(고친 내용이 날아가지 않게) */
     if (page === 'play' || (page === 'edit' && !userChanged)) return;
     if (page === 'edit' && document.body.dataset.dirty === '1') { toast('계정 상태가 바뀌었어요. 저장한 뒤 새로 고쳐 주세요.'); return; }
-    route();
+    safeRoute();
   });
-  document.querySelector('.loader')?.classList.add('off');
-  setTimeout(() => document.querySelector('.loader')?.remove(), 800);
+  hideLoader();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
