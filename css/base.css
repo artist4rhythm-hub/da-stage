@@ -1,4 +1,5 @@
-/* v1 — 앱 화면 공통 부품 규격 (전시장처럼 · 아방가르드하면서 센치하게)
+/* v2 — 오래된 브라우저용 대체 값(반투명 색·clamp·min·inset) 추가
+   v1 — 앱 화면 공통 부품 규격 (전시장처럼 · 아방가르드하면서 센치하게)
    글자 6단계 · 모서리(카드 14 · 단추 10 · 알약) · 탭 두 가지 · 칩 · ⓘ 설명 · 서랍
    색: 하우스 그린 #1E3932 · 초록 #00704A · 민트 #D4E9E2 · 크림 #F2F0EB · 골드 #8A6410 */
 
@@ -22,7 +23,7 @@ html{font-size:calc(16px * var(--fs,1))}
 html[data-fs="1"]{--fs:1}html[data-fs="2"]{--fs:1.14}html[data-fs="3"]{--fs:1.3}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--cream);color:var(--ink);font:400 var(--t3)/1.6 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .15 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .15 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 :root[data-theme=dark] body::before{mix-blend-mode:screen;opacity:.25}
 #app{position:relative;z-index:1}
 a{color:var(--green)}
@@ -41,12 +42,12 @@ button{font:inherit;color:inherit}
 .view>*:nth-child(2){animation-delay:.05s}.view>*:nth-child(3){animation-delay:.1s}.view>*:nth-child(4){animation-delay:.15s}
 
 /* 화면 머리 (한 줄) */
-.hdr{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;height:58px;padding:0 clamp(12px,3vw,32px);background:color-mix(in srgb,var(--cream) 82%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hdr{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;height:58px;padding:0 20px;padding:0 clamp(12px,3vw,32px);background:var(--cream);background:color-mix(in srgb,var(--cream) 82%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .hdr .ttl{display:flex;align-items:center;gap:10px;font:600 var(--t4)/1 var(--sans);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hdr .ttl .ms{font-size:1.5rem;color:var(--green)}
 .hdr .ttl small{font:400 var(--t2) var(--sans);color:var(--faint);margin-left:4px}
 .hdr .sp{flex:1}
-.wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3.4vw,40px)}
+.wrap{max-width:1240px;margin:0 auto;padding:28px;padding:clamp(16px,3.4vw,40px)}
 
 /* 단추 */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:var(--h-btn);padding:0 16px;border-radius:var(--r-btn);border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:500 var(--t2)/1 var(--sans);cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .12s,background .2s,box-shadow .2s,border-color .2s;user-select:none}
@@ -70,7 +71,7 @@ button{font:inherit;color:inherit}
 /* 입력칸 */
 .inp,.sel,textarea.inp{width:100%;height:var(--h-inp);border:1px solid var(--line2);border-radius:var(--r-btn);background:var(--surface);color:var(--ink);font:400 var(--t3)/1.4 var(--sans);padding:0 12px;transition:border-color .2s,box-shadow .2s}
 textarea.inp{height:auto;min-height:88px;padding:10px 12px;resize:vertical;font-family:var(--serif);line-height:1.7}
-.inp:focus,.sel:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 22%,transparent)}
+.inp:focus,.sel:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(0,112,74,.22);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 22%,transparent)}
 .fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
 .fld>span{display:flex;align-items:center;gap:6px;font:500 var(--t2) var(--sans);color:var(--muted)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -89,7 +90,7 @@ textarea.inp{height:auto;min-height:88px;padding:10px 12px;resize:vertical;font-
 /* 칩 */
 .chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:var(--r-pill);background:var(--mint);color:var(--house);font:500 var(--t1)/1 var(--sans);white-space:nowrap}
 :root[data-theme=dark] .chip{color:var(--ink)}
-.chip.gold{background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold)}
+.chip.gold{background:rgba(138,100,16,.16);background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold)}
 .chip.line{background:none;border:1px solid var(--line2);color:var(--muted)}
 .chip .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
 .chip.live .dot{animation:blinkdot 1.2s infinite}
@@ -124,17 +125,17 @@ textarea.inp{height:auto;min-height:88px;padding:10px 12px;resize:vertical;font-
 .drw-more[open] summary::before{content:"－ ";}
 
 /* 오른쪽 서랍판 (⚙ 설정) */
-.scrim{position:fixed;inset:0;background:rgba(10,18,15,.38);z-index:70;animation:fade .25s both}
+.scrim{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(10,18,15,.38);z-index:70;animation:fade .25s both}
 @keyframes fade{from{opacity:0}}
-.sheet{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:71;background:var(--cream);border-left:1px solid var(--line);box-shadow:-20px 0 60px -20px rgba(0,0,0,.35);display:flex;flex-direction:column;animation:slidein .35s cubic-bezier(.2,.8,.2,1) both}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:100%;max-width:420px;width:min(420px,100%);z-index:71;background:var(--cream);border-left:1px solid var(--line);box-shadow:-20px 0 60px -20px rgba(0,0,0,.35);display:flex;flex-direction:column;animation:slidein .35s cubic-bezier(.2,.8,.2,1) both}
 @keyframes slidein{from{transform:translateX(100%)}}
 .sheet-h{display:flex;align-items:center;gap:8px;height:58px;padding:0 10px 0 18px;border-bottom:1px solid var(--line);font:600 var(--t4) var(--sans)}
 .sheet-b{flex:1;overflow:auto;padding:16px}
 
 /* 알림 · 창 */
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--cream);padding:10px 18px;border-radius:var(--r-pill);font-size:var(--t2);box-shadow:var(--shadow);animation:rise .3s both;max-width:calc(100% - 32px)}
-.modal{position:fixed;inset:0;z-index:85;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,18,15,.45);animation:fade .2s both}
-.modal .card{width:min(460px,100%);padding:22px;max-height:90vh;overflow:auto;animation:rise .3s both}
+.modal{position:fixed;top:0;right:0;bottom:0;left:0;z-index:85;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,18,15,.45);animation:fade .2s both}
+.modal .card{width:100%;max-width:460px;width:min(460px,100%);padding:22px;max-height:90vh;overflow:auto;animation:rise .3s both}
 .modal h3{font:700 var(--t5)/1.2 var(--serif);margin-bottom:8px}
 
 /* 비었을 때 */
@@ -150,7 +151,7 @@ textarea.inp{height:auto;min-height:88px;padding:10px 12px;resize:vertical;font-
 .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:99px;transition:width .5s}
 
 /* 로딩: 밤하늘 · 별똥별 */
-.loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse at 50% 120%,#2F5A4C,#0F1F1A 55%,#060D0B);color:#F2F0EB;overflow:hidden;transition:opacity .6s}
+.loader{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse at 50% 120%,#2F5A4C,#0F1F1A 55%,#060D0B);color:#F2F0EB;overflow:hidden;transition:opacity .6s}
 .loader.off{opacity:0;pointer-events:none}
 .loader .sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:blinkdot 2.4s infinite}
 .loader .shoot{position:absolute;width:160px;height:2px;background:linear-gradient(90deg,#fff,transparent);transform:rotate(-24deg);animation:shoot 3.2s ease-in infinite;opacity:0}
